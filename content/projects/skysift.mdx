@@ -1,0 +1,31 @@
+---
+title: "SkySift"
+date: "2023-12-15"
+draft: false
+image: "/images/skysift/skysift.png"
+tags:
+  - java
+  - cloud-computing
+  - upenn
+description: A distributed search engine from scratch which includes a web crawler, indexer, and query processor.
+---
+
+Built in collaboration with Jeffrey Xiao, Bilal Ali, and Lorenzo Lucena Maguire
+
+## About
+
+SkySift is our implementation of a distributed search engine. We designed and built each component - a web server based on the HTTP/1.1 protocol, a key-value store, an analytics engine based on MapReduce and Spark, and a web crawler.
+
+## Approach
+
+We built SkySift with the goal of building a robust search engine that delivered well-ranked, high-quality search results on a large, diverse corpus of crawled data. We placed a strong emphasis on the robustness of each individual component, with rigorous error-handling, and checkpointing across all long- running jobs (crawler, indexer, PageRank). Additionally, we wanted to ensure a fast and responsive front-end system with a clean user interface.
+
+## Screenshots
+
+![SkySift](/images/skysift/homepage.png)
+
+![Example Search](/images/skysift/stanford.png)
+
+![Autocomplete feature](/images/skysift/pizza.png)
+
+![Math feature](/images/skysift/math.png)
