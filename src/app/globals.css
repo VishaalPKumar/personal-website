@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a2e;
+  --accent: #2A9D8F;
+}
+
+.dark {
+  --background: #0a0a1a;
+  --foreground: #e0e0e0;
+  --accent: #2A9D8F;
+}
