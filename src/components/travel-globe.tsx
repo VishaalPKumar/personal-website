@@ -11,13 +11,13 @@ interface TravelGlobeProps {
 
 export function TravelGlobe({ pins, arcs }: TravelGlobeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [dimensions, setDimensions] = useState({ width: 0, height: 500 });
+  const [dimensions, setDimensions] = useState({ width: 0, height: 700 });
 
   useEffect(() => {
     function updateSize() {
       if (containerRef.current) {
         const width = containerRef.current.offsetWidth;
-        setDimensions({ width, height: Math.min(500, width) });
+        setDimensions({ width, height: Math.min(700, width) });
       }
     }
     updateSize();
@@ -34,8 +34,8 @@ export function TravelGlobe({ pins, arcs }: TravelGlobeProps) {
         <Globe
           width={dimensions.width}
           height={dimensions.height}
-          globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-          backgroundImageUrl="//unpkg.com/three-globe/example/img/night-sky.png"
+          globeImageUrl="//unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
+          backgroundColor="rgba(0,0,0,0)"
           pointsData={pins}
           pointLat="lat"
           pointLng="lng"

@@ -8,16 +8,19 @@ interface CardProps {
   children: ReactNode;
   className?: string;
   href?: string;
+  gradient?: boolean;
 }
 
-export function Card({ children, className = "", href }: CardProps) {
+export function Card({ children, className = "", href, gradient = false }: CardProps) {
   const content = (
     <motion.div
-      whileHover={{ y: -4, boxShadow: "0 10px 40px -10px rgba(0,0,0,0.15)" }}
-      transition={{ duration: 0.2 }}
-      className={`rounded-xl border border-border bg-background p-6 transition-colors ${className}`}
+      whileHover={{ y: -6, transition: { duration: 0.2 } }}
+      className={`group relative rounded-2xl border border-border bg-background/80 backdrop-blur-sm p-6 transition-all duration-300 hover:shadow-xl hover:shadow-accent/5 hover:border-accent/30 ${className}`}
     >
-      {children}
+      {gradient && (
+        <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/5 via-transparent to-[#E9C46A]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      )}
+      <div className="relative z-10">{children}</div>
     </motion.div>
   );
 

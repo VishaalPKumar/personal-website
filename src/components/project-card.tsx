@@ -12,7 +12,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ slug, title, description, image, tags }: ProjectCardProps) {
   return (
-    <Card href={`/projects/${slug}`} className="p-0 overflow-hidden">
+    <Card href={`/projects/${slug}`} className="p-0 overflow-hidden" gradient>
       <div className="relative aspect-video w-full">
         <Image
           src={image}

@@ -4,7 +4,6 @@ import { PageTransition } from "@/components/page-transition";
 import { SectionHeading } from "@/components/section-heading";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { TravelGlobeLoader } from "@/components/travel-globe-loader";
-import { TravelMap } from "@/components/travel-map";
 import { TripCard } from "@/components/trip-card";
 import { getAllContent } from "@/lib/mdx";
 import type { TravelDestination, TravelPin, TravelArc } from "@/lib/types";
@@ -59,13 +58,6 @@ export default function TravelPage() {
         <ScrollReveal>
           <div className="mb-12">
             <TravelGlobeLoader pins={pins} arcs={arcs} />
-          </div>
-        </ScrollReveal>
-
-        {/* 2D Mapbox Map */}
-        <ScrollReveal>
-          <div className="mb-12">
-            <TravelMap pins={pins} />
           </div>
         </ScrollReveal>
 

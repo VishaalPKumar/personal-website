@@ -1,9 +1,11 @@
 import { Hero } from "@/components/hero";
 import { HomePreviewSection } from "@/components/home-preview-section";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { Card } from "@/components/card";
 import { Badge } from "@/components/badge";
-import { getAllContent } from "@/lib/mdx";
+import { getAllContent, getContentBySlug } from "@/lib/mdx";
 import { Project, TravelDestination, Goal } from "@/lib/types";
+import { MDXRemote } from "next-mdx-remote/rsc";
 import Image from "next/image";
 
 export default function Home() {
@@ -20,6 +22,8 @@ export default function Home() {
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3);
 
+  const about = getContentBySlug<{ title: string }>("", "about");
+
   const statusColor: Record<string, string> = {
     completed: "#2A9D8F",
     "in progress": "#E9C46A",
@@ -32,16 +36,84 @@ export default function Home() {
     "to do": "#fff",
   };
 
+  const stats = [
+    { label: "Bloomberg", color: "bg-accent/10 text-accent border-accent/20" },
+    { label: "UPenn '24", color: "bg-[#E9C46A]/10 text-[#E9C46A] border-[#E9C46A]/20" },
+    { label: "NYC", color: "bg-[#E76F51]/10 text-[#E76F51] border-[#E76F51]/20" },
+  ];
+
   return (
     <main>
       <Hero />
 
       <div className="max-w-6xl mx-auto px-6">
+        {/* About Section */}
+        <section className="py-20">
+          <ScrollReveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+              {/* Left: Profile photo with gradient border */}
+              <div className="flex justify-center md:justify-start">
+                <div className="relative max-w-sm w-full aspect-[3/4] rounded-2xl p-1 bg-gradient-to-br from-accent via-[#E9C46A] to-[#E76F51]">
+                  <div className="relative w-full h-full rounded-2xl overflow-hidden">
+                    <Image
+                      src="/images/me.JPG"
+                      alt="Vishaal Kumar"
+                      fill
+                      className="object-cover"
+                      priority
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Name, bio, and stats */}
+              <div>
+                <h2 className="text-3xl font-bold tracking-tight mb-6">About Me</h2>
+                <div className="prose prose-neutral dark:prose-invert max-w-none text-foreground leading-relaxed">
+                  <MDXRemote source={about.content} />
+                </div>
+
+                {/* Playful stats pills */}
+                <div className="flex flex-wrap gap-3 mt-8">
+                  {stats.map((stat) => (
+                    <span
+                      key={stat.label}
+                      className={`border rounded-full px-4 py-2 text-sm font-medium ${stat.color}`}
+                    >
+                      {stat.label}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Social links */}
+                <div className="flex gap-4 mt-8">
+                  <a
+                    href="https://github.com/VishaalPKumar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border border-border rounded-lg px-5 py-3 text-sm font-medium hover:bg-accent hover:text-white transition-colors"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://linkedin.com/in/vishaalpkumar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border border-border rounded-lg px-5 py-3 text-sm font-medium hover:bg-accent hover:text-white transition-colors"
+                  >
+                    LinkedIn
+                  </a>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+        </section>
+
         {/* Latest Projects */}
         <HomePreviewSection title="Latest Projects" href="/projects">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {projects.map((project) => (
-              <Card key={project.slug} href={`/projects/${project.slug}`}>
+              <Card key={project.slug} href={`/projects/${project.slug}`} gradient>
                 {project.image && (
                   <div className="relative w-full h-48 mb-4 rounded-lg overflow-hidden">
                     <Image
@@ -71,7 +143,7 @@ export default function Home() {
           <HomePreviewSection title="Recent Travels" href="/travel">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {travels.map((destination) => (
-                <Card key={destination.slug} href={`/travel/${destination.slug}`}>
+                <Card key={destination.slug} href={`/travel/${destination.slug}`} gradient>
                   {destination.flag && (
                     <div className="relative w-12 h-8 mb-3">
                       <Image
@@ -100,7 +172,7 @@ export default function Home() {
           <HomePreviewSection title="Goals" href="/goals">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {goals.map((goal) => (
-                <Card key={goal.slug}>
+                <Card key={goal.slug} gradient>
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="text-lg font-semibold">{goal.title}</h3>
                     <Badge
