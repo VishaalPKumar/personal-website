@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { ThemeToggle } from "./theme-toggle";
 import { MobileMenu } from "./mobile-menu";
 
@@ -17,42 +18,53 @@ export function Navbar() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <motion.nav
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
+      className="fixed top-4 left-1/2 -translate-x-1/2 z-50"
+    >
+      <div className="flex items-center gap-1 bg-background/70 backdrop-blur-xl border border-border/50 rounded-full px-2 py-1.5 shadow-lg shadow-black/5">
         <Link
           href="/"
-          className="text-xl font-bold tracking-tight hover:text-accent transition-colors"
+          className="px-4 py-2 text-sm font-bold tracking-tight hover:text-accent transition-colors rounded-full hover:bg-accent/10"
         >
           VK
         </Link>
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-1">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`relative text-sm font-medium transition-colors hover:text-accent ${
-                pathname === link.href
-                  ? "text-accent"
-                  : "text-muted-foreground"
+              className={`relative px-3 py-2 text-sm font-medium transition-all rounded-full ${
+                pathname === link.href || pathname.startsWith(link.href + "/")
+                  ? "text-white"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               }`}
             >
-              {link.label}
-              {pathname === link.href && (
-                <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accent rounded-full" />
+              {(pathname === link.href ||
+                pathname.startsWith(link.href + "/")) && (
+                <motion.span
+                  layoutId="navbar-active"
+                  className="absolute inset-0 bg-accent rounded-full"
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                />
               )}
+              <span className="relative z-10">{link.label}</span>
             </Link>
           ))}
+        </div>
+
+        <div className="hidden md:block">
           <ThemeToggle />
         </div>
 
-        {/* Mobile nav */}
-        <div className="flex md:hidden items-center gap-2">
+        <div className="flex md:hidden items-center">
           <ThemeToggle />
           <MobileMenu links={links} />
         </div>
       </div>
-    </nav>
+    </motion.nav>
   );
 }

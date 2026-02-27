@@ -32,7 +32,7 @@ export default function GoalsPage() {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-16">
+    <main className="max-w-6xl mx-auto px-6 pt-24 pb-16">
       <PageTransition>
         <SectionHeading
           title="Goals"
