@@ -1,0 +1,75 @@
+import { Badge } from "./badge";
+import type { Goal } from "@/lib/types";
+
+const categoryColors: Record<string, string> = {
+  project: "#264653",
+  travel: "#2A9D8F",
+  learning: "#E9C46A",
+  fitness: "#cbf3f0",
+  experience: "#E76F51",
+};
+
+const categoryTextColors: Record<string, string> = {
+  learning: "#000",
+  fitness: "#000",
+};
+
+const statusBorderColors: Record<Goal["status"], string> = {
+  "to do": "#babec5",
+  "in progress": "#92b0e8",
+  completed: "#50C878",
+};
+
+interface GoalCardProps {
+  goal: Goal;
+}
+
+export function GoalCard({ goal }: GoalCardProps) {
+  const borderColor = statusBorderColors[goal.status];
+
+  // Strip markdown formatting for a plain-text preview
+  const plainContent = goal.content
+    .replace(/^---[\s\S]*?---/, "")
+    .replace(/[#*_~`>\-]/g, "")
+    .trim();
+
+  const truncated =
+    plainContent.length > 140
+      ? plainContent.slice(0, 140) + "..."
+      : plainContent;
+
+  return (
+    <div
+      className="rounded-lg border border-border bg-background p-4 shadow-sm transition-shadow hover:shadow-md"
+      style={{ borderLeftWidth: "4px", borderLeftColor: borderColor }}
+    >
+      <h3 className="font-semibold">{goal.title}</h3>
+      <p className="text-sm text-muted-foreground mt-1">
+        {new Date(goal.date).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        })}
+      </p>
+
+      {goal.categories.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 mt-3">
+          {goal.categories.map((cat) => (
+            <Badge
+              key={cat}
+              label={cat}
+              color={categoryColors[cat] ?? "#666"}
+              textColor={categoryTextColors[cat] ?? "#fff"}
+            />
+          ))}
+        </div>
+      )}
+
+      {truncated && (
+        <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
+          {truncated}
+        </p>
+      )}
+    </div>
+  );
+}
