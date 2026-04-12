@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -15,6 +16,13 @@
 }
 
 @layer base {
+  /* Hide native cursor on pointer devices — custom cursor handles it */
+  @media (pointer: fine) {
+    html, * {
+      cursor: none !important;
+    }
+  }
+
   :root {
     --background: #f8f6f3;
     --foreground: #2d2d2d;
@@ -35,12 +43,18 @@
     --border-color: #2a2a3e;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "rlig" 1, "calt" 1;
+    /* Promote body to its own compositor layer for smoother scrolling */
+    -webkit-overflow-scrolling: touch;
   }
 
   /* Subtle grain texture overlay for character */
@@ -60,6 +74,41 @@
   ::selection {
     background-color: color-mix(in srgb, var(--accent) 20%, transparent);
   }
+
+}
+
+/* Typography plugin theme overrides — outside @layer for higher specificity */
+.prose {
+  --tw-prose-body: var(--foreground) !important;
+  --tw-prose-headings: var(--foreground) !important;
+  --tw-prose-lead: var(--foreground) !important;
+  --tw-prose-links: var(--accent) !important;
+  --tw-prose-bold: var(--foreground) !important;
+  --tw-prose-bullets: var(--accent) !important;
+  --tw-prose-counters: var(--accent) !important;
+  --tw-prose-quotes: var(--foreground) !important;
+  --tw-prose-quote-borders: var(--accent) !important;
+  --tw-prose-hr: var(--border-color) !important;
+  --tw-prose-th-borders: var(--border-color) !important;
+  --tw-prose-td-borders: var(--border-color) !important;
+  --tw-prose-code: var(--foreground) !important;
+  --tw-prose-pre-code: var(--foreground) !important;
+  --tw-prose-pre-bg: var(--muted) !important;
+}
+.dark .prose {
+  --tw-prose-body: #f0f0f0 !important;
+  --tw-prose-headings: #f5f5f5 !important;
+  --tw-prose-lead: #d0d0d0 !important;
+  --tw-prose-links: #3DC4B4 !important;
+  --tw-prose-bold: #f5f5f5 !important;
+  --tw-prose-bullets: #3DC4B4 !important;
+  --tw-prose-counters: #3DC4B4 !important;
+  --tw-prose-quotes: #f0f0f0 !important;
+  --tw-prose-quote-borders: #3DC4B4 !important;
+  --tw-prose-hr: #3a3a4e !important;
+  --tw-prose-code: #f0f0f0 !important;
+  --tw-prose-pre-code: #e0e0e0 !important;
+  --tw-prose-pre-bg: #1a1a2e !important;
 }
 
 @keyframes gradient {

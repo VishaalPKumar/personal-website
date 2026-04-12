@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { Badge } from "./badge";
 import type { Goal } from "@/lib/types";
 
@@ -39,11 +42,16 @@ export function GoalCard({ goal }: GoalCardProps) {
       : plainContent;
 
   return (
-    <div
-      className="rounded-lg border border-border bg-background p-4 shadow-sm transition-shadow hover:shadow-md"
+    <motion.div
+      whileHover={{ y: -2 }}
+      transition={{ type: "spring", stiffness: 300, damping: 25 }}
+      className="rounded-lg border border-border bg-background p-4 shadow-sm hover:shadow-md transition-shadow duration-200"
       style={{ borderLeftWidth: "4px", borderLeftColor: borderColor }}
     >
       <h3 className="font-semibold">{goal.title}</h3>
+      {goal.location && (
+        <p className="text-sm text-muted-foreground mt-1">{goal.location}</p>
+      )}
       <p className="text-sm text-muted-foreground mt-1">
         {new Date(goal.date).toLocaleDateString("en-US", {
           year: "numeric",
@@ -57,7 +65,7 @@ export function GoalCard({ goal }: GoalCardProps) {
           {goal.categories.map((cat) => (
             <Badge
               key={cat}
-              label={cat}
+              label={cat.charAt(0).toUpperCase() + cat.slice(1)}
               color={categoryColors[cat] ?? "#666"}
               textColor={categoryTextColors[cat] ?? "#fff"}
             />
@@ -70,6 +78,6 @@ export function GoalCard({ goal }: GoalCardProps) {
           {truncated}
         </p>
       )}
-    </div>
+    </motion.div>
   );
 }

@@ -14,7 +14,8 @@ interface CardProps {
 export function Card({ children, className = "", href, gradient = false }: CardProps) {
   const content = (
     <motion.div
-      whileHover={{ y: -6, transition: { duration: 0.2 } }}
+      whileHover={{ y: -6 }}
+      transition={{ type: "spring", stiffness: 300, damping: 25 }}
       className={`group relative rounded-2xl border border-border bg-background/80 backdrop-blur-sm p-6 transition-all duration-300 hover:shadow-xl hover:shadow-accent/5 hover:border-accent/30 ${className}`}
     >
       {gradient && (
