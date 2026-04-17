@@ -8,9 +8,9 @@ export default function Home() {
   const about = getContentBySlug<{ title: string }>("", "about");
 
   const stats = [
-    { label: "Bloomberg", color: "bg-accent/10 text-accent border-accent/20" },
-    { label: "UPenn '24", color: "bg-[#E9C46A]/10 text-[#E9C46A] border-[#E9C46A]/20" },
-    { label: "NYC", color: "bg-[#E76F51]/10 text-[#E76F51] border-[#E76F51]/20" },
+    { label: "Bloomberg" },
+    { label: "UPenn '24" },
+    { label: "NYC" },
   ];
 
   return (
@@ -24,7 +24,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
               {/* Profile photo with gradient border */}
               <div className="flex justify-center">
-                <div className="relative max-w-xs w-full aspect-[3/4] rounded-3xl p-1 bg-gradient-to-br from-accent via-[#E9C46A] to-[#E76F51] shadow-2xl shadow-accent/10">
+                <div className="relative max-w-xs w-full aspect-[3/4] rounded-3xl p-1 bg-gradient-to-br from-accent/80 to-accent/20 shadow-2xl shadow-accent/20">
                   <div className="relative w-full h-full rounded-3xl overflow-hidden">
                     <Image
                       src="/images/me.JPG"
@@ -40,7 +40,7 @@ export default function Home() {
               {/* Bio and stats */}
               <div>
                 <h2 className="text-4xl font-bold tracking-tight mb-8">
-                  About Me
+                  About me
                 </h2>
                 <div className="prose prose-lg prose-neutral dark:prose-invert max-w-none text-foreground/80 leading-relaxed">
                   <MDXRemote source={about.content} />
@@ -51,7 +51,7 @@ export default function Home() {
                   {stats.map((stat) => (
                     <span
                       key={stat.label}
-                      className={`border rounded-full px-5 py-2.5 text-sm font-semibold ${stat.color}`}
+                      className="border rounded-full px-5 py-2.5 text-sm font-semibold bg-accent/10 text-accent border-accent/20"
                     >
                       {stat.label}
                     </span>

@@ -1,14 +1,8 @@
 import { PageTransition } from "@/components/page-transition";
 import { getAllContent, getContentBySlug } from "@/lib/mdx";
+import type { BlogPost } from "@/lib/types";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
-
-interface BlogPost {
-  slug: string;
-  title: string;
-  date: string;
-  content: string;
-}
 
 export async function generateStaticParams() {
   const posts = getAllContent<BlogPost>("blog");

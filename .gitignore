@@ -36,6 +36,13 @@ yarn-error.log*
 # vercel
 .vercel
 
+# tool internals
+.superpowers/
+.playwright-mcp/
+
+# scratch artifacts
+homepage-check.png
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

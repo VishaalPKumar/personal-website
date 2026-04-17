@@ -1,45 +1,72 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
+import { formatTravelVisitLabel } from "@/lib/travel";
 import type { TravelDestination } from "@/lib/types";
 
 interface TripCardProps {
   trip: TravelDestination;
+  onClick?: () => void;
 }
 
-export function TripCard({ trip }: TripCardProps) {
+export function TripCard({ trip, onClick }: TripCardProps) {
+  const visitLabel = trip.visitLabel ?? formatTravelVisitLabel(trip.date);
+
   return (
     <motion.div
-      whileHover={{ y: -3 }}
+      whileHover={{ scale: 1.02 }}
       transition={{ type: "spring", stiffness: 300, damping: 25 }}
-      className="rounded-xl border border-border bg-background shadow-sm hover:shadow-md hover:border-accent/30 transition-shadow duration-200"
+      className="group relative h-40 overflow-hidden rounded-xl"
     >
-      <Link
-        href={`/travel/${trip.slug}`}
-        className="flex items-center gap-4 p-4"
+      <button
+        type="button"
+        onClick={onClick}
+        className="block h-full w-full text-left"
+        aria-label={`Open travel summary for ${trip.title}`}
       >
-        <div className="relative w-10 h-7 flex-shrink-0 rounded overflow-hidden border border-border">
+        {trip.image ? (
           <Image
-            src={trip.flag}
-            alt={`${trip.title} flag`}
+            src={trip.image}
+            alt={trip.title}
             fill
             className="object-cover"
-            sizes="40px"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
+        ) : (
+          <div className="absolute inset-0 bg-gradient-to-br from-accent/40 to-accent/10" />
+        )}
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
+
+        <div className="absolute bottom-0 left-0 right-0 p-3">
+          <div className="flex items-end gap-2">
+            <div className="relative h-4 w-6 flex-shrink-0 overflow-hidden rounded-sm border border-white/20">
+              <Image
+                src={trip.flag}
+                alt={`${trip.title} flag`}
+                fill
+                className="object-cover"
+                sizes="24px"
+              />
+            </div>
+            <div>
+              <p className="text-sm font-semibold leading-tight text-white">
+                {trip.title}
+              </p>
+              <p className="mt-0.5 text-xs text-white/60">
+                {visitLabel}
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold truncate">{trip.title}</p>
-          <p className="text-sm text-muted-foreground">
-            {new Date(trip.date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-            })}
-          </p>
+
+        <div className="pointer-events-none absolute inset-0 flex items-start justify-end p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+          <span className="rounded-full border border-white/15 bg-black/60 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+            View summary
+          </span>
         </div>
-        <span className="text-muted-foreground">&rarr;</span>
-      </Link>
+      </button>
     </motion.div>
   );
 }

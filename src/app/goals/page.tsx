@@ -24,7 +24,6 @@ export default function GoalsPage() {
     grouped[status].push(goal);
   }
 
-  // Sort each column by date descending
   for (const key of Object.keys(grouped) as Goal["status"][]) {
     grouped[key].sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()

@@ -15,9 +15,9 @@ const TravelGlobe = dynamic(
 
 interface TravelGlobeLoaderProps {
   visitedCountries: string[];
-  countryToSlug: Record<string, string>;
   arcs: TravelArc[];
   focusCountry?: string | null;
+  onCountrySelect?: (countryCode: string) => void;
 }
 
 export function TravelGlobeLoader(props: TravelGlobeLoaderProps) {

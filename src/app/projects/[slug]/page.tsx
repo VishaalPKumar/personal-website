@@ -6,6 +6,9 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { Badge } from "@/components/badge";
 import { YouTubeEmbed } from "@/components/youtube-embed";
 import { Slideshow } from "@/components/slideshow";
+import { PhoneMockup } from "@/components/mdx/phone-mockup";
+import { AppScreenshots } from "@/components/mdx/app-screenshots";
+import { DesktopScreenshot } from "@/components/mdx/desktop-screenshot";
 import { getAllContent, getContentBySlug } from "@/lib/mdx";
 import type { Project } from "@/lib/types";
 import type { Metadata } from "next";
@@ -77,23 +80,34 @@ export default async function ProjectDetailPage({ params }: Props) {
           </ScrollReveal>
         </div>
 
+        {/* Divider between header and content */}
+        <div className="max-w-3xl mx-auto px-6 pt-12">
+          <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+        </div>
+
         {/* Article content */}
-        <div className="max-w-3xl mx-auto px-6 py-16">
+        <div className="max-w-3xl mx-auto px-6 py-12">
           <ScrollReveal>
             <article
-              className="prose prose-lg prose-neutral dark:prose-invert max-w-none
+              className="prose prose-lg dark:prose-invert max-w-none
               prose-headings:font-bold prose-headings:tracking-tight
-              prose-h2:text-2xl prose-h2:mt-14 prose-h2:mb-5 prose-h2:pb-2 prose-h2:border-b prose-h2:border-border
+              prose-h2:text-2xl prose-h2:mt-14 prose-h2:mb-5 prose-h2:pl-4 prose-h2:border-l-[3px] prose-h2:border-accent prose-h2:border-b-0
               prose-h3:text-lg prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-accent
-              prose-p:leading-relaxed prose-p:text-foreground/80
-              prose-li:text-foreground/80
+              prose-p:leading-relaxed
+              prose-li:leading-relaxed prose-li:my-1
+              prose-ul:my-4 prose-ul:marker:text-accent
+              prose-ol:my-4
               prose-strong:text-foreground
-              prose-a:text-accent prose-a:no-underline hover:prose-a:underline
-              prose-img:rounded-2xl prose-img:shadow-lg"
+              prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-a:font-medium
+              prose-img:rounded-2xl prose-img:shadow-lg prose-img:mx-auto
+              prose-blockquote:border-l-accent prose-blockquote:bg-muted/50 prose-blockquote:rounded-r-lg prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:not-italic
+              prose-code:bg-muted/70 prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-code:font-normal prose-code:before:content-none prose-code:after:content-none
+              prose-pre:bg-muted/70 prose-pre:border prose-pre:border-border prose-pre:rounded-xl
+              prose-hr:border-border"
             >
               <MDXRemote
                 source={project.content}
-                components={{ YouTubeEmbed, Slideshow }}
+                components={{ YouTubeEmbed, Slideshow, PhoneMockup, AppScreenshots, DesktopScreenshot }}
               />
             </article>
           </ScrollReveal>

@@ -20,10 +20,10 @@ interface GeoFeature {
 
 interface TravelGlobeProps {
   visitedCountries: string[];
-  countryToSlug: Record<string, string>;
   arcs: TravelArc[];
   focusCountry?: string | null;
   onReady?: () => void;
+  onCountrySelect?: (countryCode: string) => void;
 }
 
 function computeCentroid(feature: GeoFeature): { lat: number; lng: number } {
@@ -48,10 +48,10 @@ function getIsoCode(feat: GeoFeature): string {
 
 export function TravelGlobe({
   visitedCountries,
-  countryToSlug,
   arcs,
   focusCountry,
   onReady,
+  onCountrySelect,
 }: TravelGlobeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -110,6 +110,7 @@ export function TravelGlobe({
       controls.autoRotateSpeed = 0.4;
       controls.enableDamping = true;
       controls.dampingFactor = 0.1;
+      controls.enableZoom = false;
     }
   }, [dimensions.width]);
 
@@ -149,6 +150,20 @@ export function TravelGlobe({
     }, 2000);
   }, []);
 
+  const handleMouseEnter = useCallback(() => {
+    if (globeRef.current) {
+      const controls = globeRef.current.controls();
+      if (controls) controls.enableZoom = true;
+    }
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    if (globeRef.current) {
+      const controls = globeRef.current.controls();
+      if (controls) controls.enableZoom = false;
+    }
+  }, []);
+
   const isVisited = useCallback(
     (feat: GeoFeature): boolean => {
       const iso = getIsoCode(feat);
@@ -157,15 +172,14 @@ export function TravelGlobe({
     [visitedSet]
   );
 
-  // Click handler for visited countries: zoom then navigate
+  // Click handler for visited countries: zoom then open the summary popup
   const handlePolygonClick = useCallback(
     (d: object) => {
       const feat = d as GeoFeature;
       if (!isVisited(feat)) return;
 
       const iso = getIsoCode(feat);
-      const slug = countryToSlug[iso];
-      if (!slug || !globeRef.current) return;
+      if (!iso || !globeRef.current) return;
 
       // Pause auto-rotate during zoom
       const controls = globeRef.current.controls();
@@ -175,12 +189,12 @@ export function TravelGlobe({
       const { lat, lng } = computeCentroid(feat);
       globeRef.current.pointOfView({ lat, lng, altitude: 1.2 }, 1000);
 
-      // Navigate after the zoom animation completes
+      // Open the popup after the zoom animation completes
       setTimeout(() => {
-        window.location.href = `/travel/${slug}`;
+        onCountrySelect?.(iso);
       }, 1000);
     },
-    [isVisited, countryToSlug]
+    [isVisited, onCountrySelect]
   );
 
   // Polygon colors
@@ -243,7 +257,11 @@ export function TravelGlobe({
       className="w-full flex items-center justify-center overflow-hidden"
       onMouseDown={handleMouseDown}
       onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseUp}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={() => {
+        handleMouseUp();
+        handleMouseLeave();
+      }}
       onTouchStart={handleMouseDown}
       onTouchEnd={handleMouseUp}
     >

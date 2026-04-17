@@ -7,6 +7,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { MobileMenu } from "./mobile-menu";
 
 const links = [
+  { href: "/experience", label: "Experience" },
   { href: "/projects", label: "Projects" },
   { href: "/travel", label: "Travel" },
   { href: "/memories", label: "Memories" },

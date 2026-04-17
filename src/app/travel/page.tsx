@@ -2,11 +2,15 @@ import fs from "fs";
 import path from "path";
 import { PageTransition } from "@/components/page-transition";
 import { SectionHeading } from "@/components/section-heading";
-import { ScrollReveal } from "@/components/scroll-reveal";
-import { TravelGlobeLoader } from "@/components/travel-globe-loader";
-import { TripCard } from "@/components/trip-card";
+import { TravelPageContent } from "@/components/travel-page-content";
 import { getAllContent } from "@/lib/mdx";
-import type { TravelDestination, TravelPin, TravelArc } from "@/lib/types";
+import {
+  buildTravelSummaries,
+  getTravelSortValue,
+  getTravelTabLabel,
+  getTravelTabSortValue,
+} from "@/lib/travel";
+import type { TravelDestination, TravelData } from "@/lib/types";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,36 +18,34 @@ export const metadata: Metadata = {
   description: "Places I have been and trips I have taken around the world.",
 };
 
-function loadTravelData(): { pins: TravelPin[]; arcs: TravelArc[] } {
+function loadTravelData(): TravelData {
   const filePath = path.join(process.cwd(), "data", "travels.json");
   const raw = fs.readFileSync(filePath, "utf8");
   return JSON.parse(raw);
 }
 
 export default function TravelPage() {
-  const { pins, arcs } = loadTravelData();
-  const trips = getAllContent<TravelDestination>("travel")
-    .filter((t) => !t.draft)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-  // Also include draft trips (show all for now since all are draft)
+  const { visitedCountries, arcs } = loadTravelData();
   const allTrips = getAllContent<TravelDestination>("travel").sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+    (a, b) => getTravelSortValue(b.date) - getTravelSortValue(a.date)
   );
+  const listedTrips = allTrips.filter(
+    (trip) => trip.countryCode !== "AE" && !trip.hideFromGrid
+  );
+  const travelSummaries = buildTravelSummaries(allTrips);
 
-  // Group trips by year
-  const tripsByYear = allTrips.reduce<Record<string, TravelDestination[]>>(
+  const tripsByYear = listedTrips.reduce<Record<string, TravelDestination[]>>(
     (acc, trip) => {
-      const year = new Date(trip.date).getFullYear().toString();
-      if (!acc[year]) acc[year] = [];
-      acc[year].push(trip);
+      const tabLabel = getTravelTabLabel(trip);
+      if (!acc[tabLabel]) acc[tabLabel] = [];
+      acc[tabLabel].push(trip);
       return acc;
     },
     {}
   );
 
   const sortedYears = Object.keys(tripsByYear).sort(
-    (a, b) => Number(b) - Number(a)
+    (a, b) => getTravelTabSortValue(b) - getTravelTabSortValue(a)
   );
 
   return (
@@ -53,27 +55,13 @@ export default function TravelPage() {
           title="Travel"
           subtitle="Places I have been and trips I have taken around the world."
         />
-
-        {/* 3D Globe */}
-        <ScrollReveal>
-          <div className="mb-12">
-            <TravelGlobeLoader pins={pins} arcs={arcs} />
-          </div>
-        </ScrollReveal>
-
-        {/* Trip cards grouped by year */}
-        {sortedYears.map((year) => (
-          <ScrollReveal key={year}>
-            <div className="mb-10">
-              <h3 className="text-2xl font-semibold mb-4">{year}</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {tripsByYear[year].map((trip) => (
-                  <TripCard key={trip.slug} trip={trip} />
-                ))}
-              </div>
-            </div>
-          </ScrollReveal>
-        ))}
+        <TravelPageContent
+          visitedCountries={visitedCountries}
+          arcs={arcs}
+          tripsByYear={tripsByYear}
+          sortedYears={sortedYears}
+          travelSummaries={travelSummaries}
+        />
       </PageTransition>
     </main>
   );
